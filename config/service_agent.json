@@ -1,0 +1,22 @@
+{
+  "agent_id": "service_agent",
+  "port": 0,
+  "identity": {
+    "address": "0x0000000000000000000000000000000000000000",
+    "public_key": "",
+    "verification_method": "secp256k1"
+  },
+  "capabilities": {
+    "service://text/generate": {
+      "endpoint": "/service/text_generate",
+      "description": "Test text generation service"
+    }
+  },
+  "metadata": {
+    "name": "Integration Service Agent",
+    "category": "service",
+    "network": "sepolia",
+    "version": "1.0.0"
+  },
+  "private_key_file": ".test_private_key_provider"
+}

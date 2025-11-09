@@ -1,0 +1,22 @@
+{
+  "agent_id": "consumer_agent",
+  "port": 0,
+  "identity": {
+    "address": "0x0000000000000000000000000000000000000000",
+    "public_key": "",
+    "verification_method": "secp256k1"
+  },
+  "capabilities": {
+    "consumer://workflow/submit_feedback": {
+      "endpoint": "/consumer/feedback",
+      "description": "Submit on-chain reputation feedback"
+    }
+  },
+  "metadata": {
+    "name": "Integration Consumer Agent",
+    "category": "consumer",
+    "network": "sepolia",
+    "version": "1.0.0"
+  },
+  "private_key_file": ".test_private_key_requester"
+}

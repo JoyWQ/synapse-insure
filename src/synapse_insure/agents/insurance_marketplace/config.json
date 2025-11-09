@@ -1,0 +1,61 @@
+{
+  "agent_id": "insurance_marketplace_agent",
+  "port": 8081,
+  "identity": {
+    "address": "0xInsuranceMarketplaceAgent",
+    "public_key": "insurance_marketplace_public_key",
+    "verification_method": "secp256k1"
+  },
+  "capabilities": {
+    "insurance://marketplace/quote": {
+      "endpoint": "/marketplace/quote",
+      "description": "Get insurance quotes for service providers - Consumer query API",
+      "parameters": {
+        "insured_target_id": "string (Insured target/service provider ID)",
+        "task_value": "decimal (Task/service value)",
+        "target_reputation": "float (Insured target's reputation)",
+        "coverage_multiplier": "decimal (Coverage multiplier, default 1.5)",
+        "buyer_id": "string (Optional, consumer ID, used for querying historical discounts)"
+      }
+    },
+    "insurance://marketplace/purchase": {
+      "endpoint": "/marketplace/purchase",
+      "description": "Purchase insurance - Consumers buy insurance to protect themselves from service provider risks",
+      "parameters": {
+        "buyer_id": "string (Policyholder/consumer ID)",
+        "insured_target_id": "string (Insured target/service provider ID)",
+        "task_reference": "string (Service capability or task type)",
+        "task_value": "decimal (Task value)",
+        "target_reputation": "float (Insured target's reputation)",
+        "coverage_multiplier": "decimal (Coverage multiplier, default 1.5)"
+      }
+    },
+    "insurance://marketplace/claim": {
+      "endpoint": "/marketplace/claim",
+      "description": "Submit claim request - Consumer claims, payout to buyer",
+      "parameters": {
+        "policy_id": "string (Policy ID)",
+        "claim_reason": "string (Claim reason)",
+        "evidence": "object (Claim evidence)",
+        "payout_ratio": "decimal (Payout ratio, default 1.0)"
+      }
+    },
+    "insurance://marketplace/portfolio": {
+      "endpoint": "/marketplace/portfolio",
+      "description": "Query policy portfolio - Supports consumer perspective (buyer) and service provider perspective (target)",
+      "parameters": {
+        "query_type": "string (Query type: 'buyer' consumer perspective or 'target' service provider perspective, default buyer)",
+        "agent_id": "string (Agent ID: buyer_id or insured_target_id)"
+      }
+    }
+  },
+  "metadata": {
+    "name": "Insurance Marketplace Agent",
+    "description": "Provides decentralized insurance product trading and risk management services - Consumers purchase insurance for service provider performance risks",
+    "version": "2.0.0",
+    "semantic_version": "buyer+insured_target separation",
+    "category": "insurance",
+    "tags": ["insurance", "marketplace", "risk-management", "defi"]
+  },
+  "private_key_file": ".test_private_key_provider"
+}
